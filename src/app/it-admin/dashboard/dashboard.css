@@ -1,0 +1,253 @@
+:host {
+  --accent:        #3b82f6;
+  --accent-dark:   #1d4ed8;
+  --accent-border: #93c5fd;
+  --accent-bg:     #eff6ff;
+  --surface:       #ffffff;
+  --shadow:        0 18px 48px rgba(15, 23, 42, 0.2);
+  display: block;
+}
+
+.dashboard-page {
+  position: relative;
+  padding: 2rem 1.5rem;
+  max-width: none;
+  margin: 0;
+}
+
+.dashboard-hero {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.hero-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.dashboard-hero h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: var(--accent-dark);
+}
+
+.dashboard-hero .context {
+  margin: 0;
+  color: #6b7280;
+}
+
+.dashboard-shell {
+  position: relative;
+}
+
+.side-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(22rem, calc(100vw - 2rem));
+  height: 100vh;
+  border: 1px solid var(--accent-border);
+  border-radius: 0 1rem 1rem 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  transform: translateX(calc(-100% - 1rem));
+  transition: transform 180ms ease;
+}
+
+.side-nav.is-open {
+  transform: translateX(0);
+}
+
+.side-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.side-nav-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--accent-dark);
+}
+
+.side-nav-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.menu-toggle,
+.close-btn,
+.menu-item,
+.menu-group-toggle,
+.submenu-item {
+  font: inherit;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 0.9rem;
+  background: var(--accent-bg);
+  color: var(--accent-dark);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.14);
+}
+
+.menu-toggle-lines {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.menu-toggle-lines span {
+  display: block;
+  width: 1.2rem;
+  height: 0.14rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.close-btn {
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent-dark);
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.menu-item,
+.submenu-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: #1f2937;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.submenu-item:hover,
+.menu-group-toggle:hover,
+.menu-toggle:hover,
+.close-btn:hover {
+  background: #dbeafe;
+}
+
+.menu-item.is-active,
+.submenu-item.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.menu-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.menu-group-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #eff6ff;
+  color: var(--accent-dark);
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-group-state {
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.submenu {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 0.5rem;
+}
+
+.submenu-nested {
+  margin-left: 1.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.submenu-group-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--accent-dark);
+}
+
+.submenu-group-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: #e0e7ff;
+  color: var(--accent-dark);
+  padding: 0.65rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  border-radius: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.submenu-group-toggle:hover {
+  background: #c7d2fe;
+}
+
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  border: 0;
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.dashboard-content {
+  min-height: 18rem;
+}
+
+@media (max-width: 800px) {
+  .dashboard-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-bar {
+    align-items: center;
+  }
+
+  .dashboard-hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .side-nav {
+    width: min(20rem, calc(100vw - 1rem));
+  }
+}

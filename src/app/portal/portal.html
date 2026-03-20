@@ -1,0 +1,28 @@
+<main class="portal-page">
+  <header class="portal-header">
+    <h1>Select a Role</h1>
+    <p>Choose which role you want to continue with.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="portal-status" aria-live="polite">Loading roles…</p>
+  } @else if (errorMessage()) {
+    <p class="portal-status error" role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <ul class="role-grid" aria-label="Available roles">
+      @for (role of roles(); track role.groupId + '-' + role.roleType) {
+        <li>
+          <button
+            class="role-card"
+            type="button"
+            [attr.data-role]="role.roleType"
+            (click)="selectRole(role)"
+          >
+            <span class="role-group">{{ role.groupName }}</span>
+            <span class="role-type">{{ role.roleType }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</main>

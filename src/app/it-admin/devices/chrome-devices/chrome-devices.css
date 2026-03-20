@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.feature-card {
+  min-height: 18rem;
+  padding: 1.25rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 0.5rem;
+  background: var(--accent-bg);
+}
+
+.feature-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--accent-dark);
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}

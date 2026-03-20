@@ -1,0 +1,88 @@
+.ios-table-header-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.ios-table-header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.ios-table-refresh-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 2.7rem;
+  padding-top: 0.2rem;
+}
+.ios-refresh-text-btn {
+  background: #dbeafe;
+  color: var(--accent-dark);
+  border: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: none;
+  transition: background 0.2s;
+}
+.ios-refresh-text-btn:hover:not(:disabled) {
+  background: #bfdbfe;
+}
+.ios-refresh-text-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ios-refresh-icon-btn {
+  background: #dbeafe;
+  color: var(--accent-dark);
+  border: 0;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: background 0.2s;
+}
+.ios-refresh-icon-btn:hover:not(:disabled) {
+  background: #bfdbfe;
+}
+.ios-refresh-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Reuse styles from ios-devices.css for APNs section */
+.ios-panel-body { padding: 1rem; }
+.ios-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.ios-table-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ios-table-toolbar-right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.ios-secondary-button { background: #dbeafe; color: var(--accent-dark); border: 0; padding: 0.85rem 1rem; border-radius: 0.5rem; cursor: pointer; font: inherit; }
+.ios-secondary-button:hover { background: #bfdbfe; }
+.ios-panel-error { color: var(--accent-dark); font-weight: 600; }
+.ios-panel-success { color: #15803d; font-weight: 600; }
+.ios-table-wrap { width: 100%; overflow-x: auto; }
+.ios-cert-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.ios-cert-table th, .ios-cert-table td { border: 1px solid var(--accent-border); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+.ios-cert-table thead th { background: var(--accent-bg); color: var(--accent-dark); font-weight: 600; }

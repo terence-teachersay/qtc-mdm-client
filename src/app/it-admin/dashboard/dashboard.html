@@ -1,0 +1,148 @@
+<div class="dashboard-page">
+  <div class="dashboard-hero">
+    <div class="hero-bar">
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleSidebar()"
+        [attr.aria-expanded]="sidebarOpen()"
+        aria-controls="it-admin-side-nav"
+        aria-label="Toggle IT admin menu"
+      >
+        <span class="menu-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div class="hero-copy">
+        <h2>IT Administration</h2>
+        @if (selectedRole()) {
+          <p class="context">{{ selectedRole()!.groupName }}</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (sidebarOpen()) {
+    <button
+      type="button"
+      class="menu-backdrop"
+      (click)="closeSidebar()"
+      aria-label="Close menu"
+    ></button>
+  }
+
+  <div class="dashboard-shell">
+    <aside
+      id="it-admin-side-nav"
+      class="side-nav"
+      [class.is-open]="sidebarOpen()"
+      aria-label="IT admin navigation"
+    >
+      <div class="side-nav-header">
+        <h3>Navigation</h3>
+        <button
+          type="button"
+          class="close-btn"
+          (click)="closeSidebar()"
+          aria-label="Close menu"
+        >
+          Close
+        </button>
+      </div>
+
+      <nav class="side-nav-body">
+        <a
+          class="menu-item"
+          routerLink="accounts"
+          queryParamsHandling="preserve"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="onNavigate()"
+        >
+          User Account Administration
+        </a>
+
+        <div class="menu-group">
+          <button
+            type="button"
+            class="menu-group-toggle"
+            (click)="toggleDevices()"
+            [attr.aria-expanded]="devicesExpanded()"
+            aria-controls="device-submenu"
+          >
+            <span>Devices</span>
+            <span class="menu-group-state">{{ devicesExpanded() ? 'Hide' : 'Show' }}</span>
+          </button>
+
+          @if (devicesExpanded()) {
+            <div id="device-submenu" class="submenu">
+              <div class="submenu-group">
+                <button
+                  type="button"
+                  class="submenu-group-toggle"
+                  (click)="toggleIos()"
+                  [attr.aria-expanded]="iosExpanded()"
+                  aria-controls="ios-submenu"
+                >
+                  <span>iOS</span>
+                  <span style="margin-left:auto" class="menu-group-state">{{ iosExpanded() ? 'Hide' : 'Show' }}</span>
+                </button>
+                @if (iosExpanded()) {
+                  <div id="ios-submenu" class="submenu-nested">
+                    <a
+                      class="submenu-item"
+                      routerLink="devices/ios/apns"
+                      queryParamsHandling="preserve"
+                      routerLinkActive="is-active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="onNavigate()"
+                    >
+                      APNs Settings
+                    </a>
+                    <a
+                      class="submenu-item"
+                      routerLink="devices/ios/devices"
+                      queryParamsHandling="preserve"
+                      routerLinkActive="is-active"
+                      [routerLinkActiveOptions]="{ exact: true }"
+                      (click)="onNavigate()"
+                    >
+                      iOS Devices
+                    </a>
+                  </div>
+                }
+              </div>
+              <a
+                class="submenu-item"
+                routerLink="devices/chrome"
+                queryParamsHandling="preserve"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="onNavigate()"
+              >
+                Chrome Devices
+              </a>
+              <a
+                class="submenu-item"
+                routerLink="devices/ifp"
+                queryParamsHandling="preserve"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="onNavigate()"
+              >
+                IFP Devices
+              </a>
+            </div>
+          }
+        </div>
+      </nav>
+    </aside>
+
+    <section class="dashboard-content">
+      <router-outlet />
+    </section>
+  </div>
+</div>

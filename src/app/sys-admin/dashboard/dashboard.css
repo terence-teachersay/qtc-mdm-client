@@ -1,0 +1,55 @@
+:host {
+  --accent:        #22c55e;
+  --accent-dark:   #15803d;
+  --accent-border: #86efac;
+  --accent-bg:     #f0fdf4;
+  display: block;
+}
+
+.dashboard-page {
+  padding: 2rem 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.dashboard-hero {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.dashboard-hero h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  color: var(--accent-dark);
+}
+
+.dashboard-hero .context {
+  margin: 0;
+  color: #6b7280;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.dash-card {
+  padding: 1.25rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 0.5rem;
+  background: var(--accent-bg);
+}
+
+.dash-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--accent-dark);
+}
+
+.dash-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}

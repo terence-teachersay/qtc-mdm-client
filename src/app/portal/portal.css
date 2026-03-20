@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.portal-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.portal-header {
+  margin-bottom: 2rem;
+}
+
+.portal-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.portal-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.portal-status {
+  text-align: center;
+  padding: 2rem;
+  color: #374151;
+}
+
+.portal-status.error {
+  color: #b91c1c;
+}
+
+.role-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ── per-role-type background colours ── */
+.role-card[data-role='it-admin']   { background: #dbeafe; border-color: #93c5fd; } /* blue   */
+.role-card[data-role='support']    { background: #fef9c3; border-color: #fde047; } /* yellow */
+.role-card[data-role='translator'] { background: #ffffff; border-color: #d1d5db; } /* white  */
+.role-card[data-role='sys-admin']  { background: #dcfce7; border-color: #86efac; } /* green  */
+
+.role-card:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.role-card:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.role-group {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.role-type {
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-transform: capitalize;
+}

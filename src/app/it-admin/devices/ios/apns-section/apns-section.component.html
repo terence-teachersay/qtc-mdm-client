@@ -1,0 +1,64 @@
+<!-- APNs Section UI, copied from previous ios-devices.html APNs block -->
+<div class="ios-panel-body">
+  <h3>APNs Settings</h3>
+  <p>Apple Push Notification service configuration for managed iOS devices.</p>
+  <div class="ios-table-toolbar ios-table-toolbar-flex">
+    <div class="ios-table-toolbar-left">
+      <button type="button" class="ios-secondary-button" (click)="downloadApnsCsr()" [disabled]="csrLoading()">
+        {{ csrLoading() ? 'Getting APNs CSR...' : 'Get APNs CSR' }}
+      </button>
+      <input type="file" accept=".pem,.cer,.crt,.p12,.der" class="ios-upload-input" #certFileInput style="display:none" (change)="onCertFileSelected(certFileInput.files)" />
+      <button type="button" class="ios-secondary-button" (click)="certFileInput.value=''; certFileInput.click()" [disabled]="uploadingCert()">
+        {{ uploadingCert() ? 'Uploading...' : 'Upload APNs Cert' }}
+      </button>
+    </div>
+    <div class="ios-table-toolbar-right">
+      <button type="button" class="ios-refresh-text-btn ios-secondary-button" (click)="loadApnsCerts()" [disabled]="certsLoading()" title="Refresh">
+        {{ certsLoading() ? 'Refreshing...' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+  <p *ngIf="uploadCertError()" class="ios-panel-error">{{ uploadCertError() }}</p>
+  <p *ngIf="uploadCertSuccess()" class="ios-panel-success">{{ uploadCertSuccess() }}</p>
+  <p *ngIf="certsLoading()">Loading APNs certificates...</p>
+  <p *ngIf="certLoadError()" class="ios-panel-error">{{ certLoadError() }}</p>
+  <div class="ios-table-wrap">
+    <table class="ios-cert-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Cert Name</th>
+          <th scope="col">Topic</th>
+          <th scope="col">Issued At</th>
+          <th scope="col">Expires At</th>
+          <th scope="col">Active</th>
+          <th scope="col">Fingerprint SHA256</th>
+          <th scope="col">Credential Version</th>
+          <th scope="col">Source Request ID</th>
+          <th scope="col">Valid</th>
+          <th scope="col">Days Until Expiry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="certs() && certs().length > 0; else emptyRows">
+          <tr *ngFor="let cert of certs() | filterDefined; trackBy: trackCertById">
+            <td>{{ cert.id }}</td>
+            <td>{{ cert.cert_name }}</td>
+            <td>{{ displayValue(cert.topic) }}</td>
+            <td>{{ displayValue(cert.issued_at) }}</td>
+            <td>{{ displayValue(cert.expires_at) }}</td>
+            <td>{{ displayBoolean(cert.is_active) }}</td>
+            <td>{{ displayValue(cert.fingerprint_sha256) }}</td>
+            <td>{{ displayValue(cert.credential_version) }}</td>
+            <td>{{ displayValue(cert.source_request_id) }}</td>
+            <td>{{ displayBoolean(cert.is_valid) }}</td>
+            <td>{{ displayValue(cert.days_until_expiry) }}</td>
+          </tr>
+        </ng-container>
+        <ng-template #emptyRows>
+          <!-- No rows, but table header always visible -->
+        </ng-template>
+      </tbody>
+    </table>
+  </div>
+</div>

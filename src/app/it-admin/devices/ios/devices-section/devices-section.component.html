@@ -1,0 +1,215 @@
+<div class="ios-panel-body">
+  <h3>Devices</h3>
+  <p>Managed iOS device inventory and operational status details.</p>
+  <div class="ios-table-header-row">
+    <div class="ios-table-header-actions ios-table-header-actions-left">
+      <div class="ios-enroll-menu">
+        <button
+          type="button"
+          class="ios-secondary-button"
+          (click)="toggleEnrollmentMenu()"
+          [attr.aria-expanded]="enrollmentMenuOpen()"
+          aria-haspopup="true"
+        >
+          Enroll Devices
+        </button>
+
+        <div *ngIf="enrollmentMenuOpen()" class="ios-enroll-menu-panel">
+          <button type="button" class="ios-enroll-option" (click)="chooseEnrollmentOption('User Enrollment')">
+            User Enrollment
+          </button>
+          <button type="button" class="ios-enroll-option" (click)="chooseEnrollmentOption('Device Enrollment')">
+            Device Enrollment
+          </button>
+          <button type="button" class="ios-enroll-option" (click)="chooseEnrollmentOption('Supervise Enrollment')">
+            Supervise Enrollment
+          </button>
+          <button type="button" class="ios-enroll-option" (click)="chooseEnrollmentOption('Automate Enrollment')">
+            Automate Enrollment
+          </button>
+        </div>
+      </div>
+      <div class="ios-enroll-menu">
+        <button
+          type="button"
+          class="ios-secondary-button"
+          (click)="toggleCommandsMenu()"
+          [attr.aria-expanded]="commandsMenuOpen()"
+          aria-haspopup="true"
+        >
+          Commands
+        </button>
+
+        <div *ngIf="commandsMenuOpen()" class="ios-enroll-menu-panel">
+          <button type="button" class="ios-enroll-option" (click)="chooseDeviceCommand('Device Information')">
+            Device Information
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ios-table-header-actions">
+      <button type="button" class="ios-refresh-text-btn ios-secondary-button" (click)="refreshDevices()" [disabled]="devicesLoading()" title="Refresh">
+        {{ devicesLoading() ? 'Refreshing...' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+  <p *ngIf="enrollmentNotice()" class="ios-enroll-selection">
+    {{ enrollmentNotice() }}
+  </p>
+  <p *ngIf="devicesLoadError()" class="ios-panel-error">{{ devicesLoadError() }}</p>
+  <div class="ios-table-wrap">
+    <table class="ios-cert-table">
+      <thead>
+        <tr>
+          <th scope="col" class="ios-checkbox-col"></th>
+          <th scope="col">Device Name</th>
+          <th scope="col">UDID</th>
+          <th scope="col">Pending Commands</th>
+          <th scope="col">Last Seen</th>
+          <th scope="col">Product Name</th>
+          <th scope="col">Serial Number</th>
+          <th scope="col">OS Version</th>
+          <th scope="col">Enrollment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="devices() && devices().length > 0; else emptyRows">
+          <tr *ngFor="let device of devices(); trackBy: trackDeviceById">
+            <td class="ios-checkbox-col">
+              <input
+                type="checkbox"
+                class="ios-row-checkbox"
+                [checked]="isDeviceSelected(device)"
+                (change)="toggleDeviceSelection(device, $any($event.target).checked)"
+                [attr.aria-label]="'Select device ' + device.deviceName"
+              />
+            </td>
+            <td>
+              <button
+                *ngIf="hasDeviceName(device); else plainDeviceName"
+                type="button"
+                class="ios-link-button"
+                (click)="openDeviceDetails(device)"
+                [attr.aria-label]="'Open device details for ' + device.deviceName"
+              >
+                {{ device.deviceName }}
+              </button>
+              <ng-template #plainDeviceName>{{ device.deviceName }}</ng-template>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="ios-link-button"
+                (click)="openDeviceDetails(device)"
+                [attr.aria-label]="'Open device details for ' + device.udid"
+              >
+                {{ device.udid }}
+              </button>
+            </td>
+            <td>{{ device.pendingCommandCount }}</td>
+            <td>{{ device.lastSeen }}</td>
+            <td>{{ device.productName }}</td>
+            <td>{{ device.serialNumber }}</td>
+            <td>{{ device.osVersion }}</td>
+            <td>{{ device.enrollmentStatus }}</td>
+          </tr>
+        </ng-container>
+        <ng-template #emptyRows>
+          <tr>
+            <td colspan="9" style="text-align:center; color:var(--accent-dark);">No devices found</td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="commandConfirmModalOpen()" class="ios-modal-backdrop" (click)="closeCommandConfirmModal()">
+  <div class="ios-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Confirm device command">
+    <div class="ios-modal-header">
+      <h4>Confirm Command</h4>
+      <button type="button" class="ios-modal-close" (click)="closeCommandConfirmModal()" aria-label="Close">
+        Close
+      </button>
+    </div>
+    <p class="ios-modal-copy">
+      Do you want to send {{ pendingCommand() }} to {{ selectedDeviceKeys().length }} device{{ selectedDeviceKeys().length === 1 ? '' : 's' }}?
+    </p>
+    <p *ngIf="commandActionError()" class="ios-panel-error">{{ commandActionError() }}</p>
+    <div class="ios-modal-header-actions">
+      <button type="button" class="ios-secondary-button" (click)="confirmDeviceCommand()" [disabled]="commandActionLoading()">
+        {{ commandActionLoading() ? 'Sending...' : 'Yes' }}
+      </button>
+      <button type="button" class="ios-secondary-button" (click)="closeCommandConfirmModal()" [disabled]="commandActionLoading()">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="deviceDetailsModalOpen()" class="ios-modal-backdrop" (click)="closeDeviceDetailsModal()">
+  <div class="ios-modal ios-device-details-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Device details">
+    <div class="ios-modal-header">
+      <h4>Device Details</h4>
+      <button type="button" class="ios-modal-close" (click)="closeDeviceDetailsModal()" aria-label="Close">
+        Close
+      </button>
+    </div>
+
+    <ng-container *ngIf="activeDevice() as device">
+      <p class="ios-modal-copy">Review the full device information returned by the iOS device status endpoint.</p>
+      <div class="ios-device-detail-list">
+        <div class="ios-device-detail-row" *ngFor="let detail of device.details">
+          <div class="ios-device-detail-label">{{ detail.label }}</div>
+          <div class="ios-device-detail-value">{{ detail.value }}</div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<div *ngIf="enrollmentModalOpen()" class="ios-modal-backdrop" (click)="closeEnrollmentModal()">
+  <div class="ios-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Device enrollment">
+    <div class="ios-modal-header">
+      <h4>Device Enrollment</h4>
+      <div class="ios-modal-header-actions">
+        <button
+          type="button"
+          class="ios-secondary-button ios-modal-refresh"
+          (click)="refreshDeviceEnrollment()"
+          [disabled]="deviceEnrollmentLoading()"
+        >
+          {{ deviceEnrollmentLoading() ? 'Refreshing...' : 'Refresh URL' }}
+        </button>
+        <button type="button" class="ios-modal-close" (click)="closeEnrollmentModal()" aria-label="Close">
+          Close
+        </button>
+      </div>
+    </div>
+    <p class="ios-modal-copy">
+      Download the enrollment profile from the URL below, or use the device camera to scan the QR code to download the profile.
+    </p>
+
+    <p *ngIf="deviceEnrollmentLoading()" class="ios-modal-copy">Loading device enrollment link...</p>
+    <p *ngIf="deviceEnrollmentError()" class="ios-panel-error">{{ deviceEnrollmentError() }}</p>
+
+    <ng-container *ngIf="deviceEnrollmentUrl() as enrollmentUrl">
+      <a class="ios-enrollment-link" [href]="enrollmentUrl" target="_blank" rel="noopener noreferrer">
+        {{ enrollmentUrl }}
+      </a>
+      <p *ngIf="deviceEnrollmentExpiresAt()" class="ios-enrollment-expiry">
+        Expires at: {{ deviceEnrollmentExpiresAt() }}
+      </p>
+      <div class="ios-qr-card">
+        <qrcode
+          class="ios-qr-code"
+          [qrdata]="enrollmentUrl"
+          [width]="240"
+          [errorCorrectionLevel]="'M'"
+          [margin]="2"
+          [title]="'QR code for ' + enrollmentUrl"
+        ></qrcode>
+      </div>
+    </ng-container>
+  </div>
+</div>
